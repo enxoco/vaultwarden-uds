@@ -1,0 +1,21 @@
+
+domain: "https://###ZARF_VAR_INGRESS_HOST###"
+
+ingress:
+  enabled: true
+  class: "###ZARF_VAR_INGRESS_CLASS###"
+  hostname: "###ZARF_VAR_INGRESS_HOST###"
+  tlsSecret: "vaultwarden-tls-secret" # This tells the ingress to use HTTPS
+
+storage:
+  data:
+    name: "vaultwarden-data"
+    size: "###ZARF_VAR_STORAGE_SIZE###"
+    class: "###ZARF_VAR_STORAGE_CLASS###"
+    # This is a great safety net! It tells Helm not to delete your PVC 
+    # even if you accidentally uninstall the Vaultwarden release.
+    keepPvc: true
+    accessMode: "ReadWriteOnce"
+adminToken:
+  value: "###ZARF_VAR_ADMIN_TOKEN###"
+signupsAllowed: false
