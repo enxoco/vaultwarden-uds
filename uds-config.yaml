@@ -1,0 +1,10 @@
+variables:
+  vaultwarden:
+    # Infrastructure configuration
+    INGRESS_HOST: "vault.uds.dev"
+    INGRESS_CLASS: "traefik" # If you deploy alongside UDS Core later, change this to "tenant"
+    STORAGE_CLASS: "local-path"
+    STORAGE_SIZE: "2Gi"
+    
+    # Security configuration
+    ADMIN_TOKEN: "MakeThisALongAndVerySecurePassphrase123!@#"
