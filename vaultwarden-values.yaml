@@ -1,12 +1,5 @@
 
 domain: "https://###ZARF_VAR_INGRESS_HOST###"
-
-ingress:
-  enabled: true
-  class: "###ZARF_VAR_INGRESS_CLASS###"
-  hostname: "###ZARF_VAR_INGRESS_HOST###"
-  tlsSecret: "vaultwarden-tls-secret" # This tells the ingress to use HTTPS
-
 storage:
   data:
     name: "vaultwarden-data"

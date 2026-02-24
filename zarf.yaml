@@ -36,35 +36,13 @@ components:
           - vaultwarden-values.yaml
     images:
       - docker.io/vaultwarden/server:1.35.3-alpine
+    manifests:
+      - name: uds-package-cr
+        namespace: vaultwarden
+        files:
+          - uds-package.yaml
     actions:
       onDeploy:
-        before:
-          - description: "Generate local TLS certificates and create Kubernetes secret"
-            cmd: |
-              # Ensure mkcert is installed on the host machine
-              if ! command -v mkcert &> /dev/null; then
-                echo "mkcert is required but not installed. Please install it first."
-                exit 1
-              fi
-
-              # 1. Ensure the local CA is trusted (may prompt for host password)
-              mkcert -install
-              
-              # 2. Generate the cert and key files
-              mkcert -cert-file local.crt -key-file local.key "${ZARF_VAR_INGRESS_HOST}"
-              
-              # 3. Ensure the namespace exists before we try to put a secret in it
-              kubectl create namespace vaultwarden --dry-run=client -o yaml | kubectl apply -f -
-              
-              # 4. Create the secret idempotently (updates it if it already exists)
-              kubectl create secret tls vaultwarden-tls-secret \
-                --cert=local.crt \
-                --key=local.key \
-                -n vaultwarden \
-                --dry-run=client -o yaml | kubectl apply -f -
-                
-              # 5. Clean up the temporary files
-              rm local.crt local.key
         after:
           - wait:
               cluster:
